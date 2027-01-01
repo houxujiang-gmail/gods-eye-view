@@ -33,7 +33,7 @@ export function isFirmsOrbitalQuiet(heightM, wasQuiet = false) {
  * the fires on this side of the horizon: raised this far, a fire some
  * 1,100 km past the horizon is still collected. Detection tests each
  * collected fire at its own height on every paint, but collects again only
- * every 65 ms or more, so a fire the moving camera brings over the horizon
+ * every 100 ms or more, so a fire the moving camera brings over the horizon
  * meanwhile must be collected already. The horizon moves less than that in
  * any one move of the camera that does not itself force a collection
  * (`cameraTeleported`): at most some 1,000 km, for a fire near sea level.

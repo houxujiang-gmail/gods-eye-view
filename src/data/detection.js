@@ -294,8 +294,12 @@ const THEME_MAP = DETECTION_THEME_MAP;
 
 /** Solve cadence at rest; accepted identities still reproject every frame. */
 const LABEL_SOLVE_INTERVAL_MS = 125;
-/** Calm moving solve cadence (~15 Hz) so incoming brackets lock without 20 Hz label thrash. */
-const MOVING_SOLVE_INTERVAL_MS = 65;
+/**
+ * Solve cadence while the camera moves (~10 Hz): picking boxes and labels is
+ * the dearest part of a busy frame. Boxes already picked follow their contacts
+ * on every frame; only which contacts hold one waits for the next solve.
+ */
+const MOVING_SOLVE_INTERVAL_MS = 100;
 /** Quantized alpha steps for ambient brackets (matches BRACKET_ALPHA_STEPS = 16 with pooled band arrays). */
 const AMBIENT_BRACKET_ALPHA_STEPS = BRACKET_ALPHA_STEPS;
 /** Own-card opacity that fully hides a callout; below it the callout fades in. */
